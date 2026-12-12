@@ -1,0 +1,202 @@
+{
+  "knight.db": {
+    "title": "KnightBase \u00b7 SQLite",
+    "url": "https://github.com/o-rnob/Knightbase-DB/releases/download/database/knightbase.db",
+    "sha256": "91f296c167e3c48ecc5faecf0cce614fafe15f34a90bf2d238acc37f82a3a25c"
+  },
+  "new.xlsx": {
+    "title": "World Bank \u00b7 Pink Sheet",
+    "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+    "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14"
+  },
+  "bis.csv": {
+    "title": "BIS \u00b7 BDT",
+    "url": "https://stats.bis.org/api/v1/data/WS_XRU/M.BD.BDT.A?format=csv",
+    "sha256": "408ab6420de459fc52a64f13bfb598f4f1d395f38a8769ea4d49a20904d6fc1e"
+  },
+  "INR.csv": {
+    "title": "BIS \u00b7 INR",
+    "url": "https://stats.bis.org/api/v1/data/WS_XRU/M.IN.INR.A?format=csv",
+    "sha256": "108a07d41ff38a3db8e1d2f16b40c542ccfde1d3752bed33976192092ec63f5a"
+  },
+  "CNY.csv": {
+    "title": "BIS \u00b7 CNY",
+    "url": "https://stats.bis.org/api/v1/data/WS_XRU/M.CN.CNY.A?format=csv",
+    "sha256": "4d5059250492ca18ed9a13ee7bb3b3764166b0c407d079665b6a9cdc4c802272"
+  },
+  "PKR.csv": {
+    "title": "BIS \u00b7 PKR",
+    "url": "https://stats.bis.org/api/v1/data/WS_XRU/M.PK.PKR.A?format=csv",
+    "sha256": "76bb728812242f797c664a8c7228de3d6dfa028affa34c1dec68612dec287b90"
+  },
+  "JPY.csv": {
+    "title": "BIS \u00b7 JPY",
+    "url": "https://stats.bis.org/api/v1/data/WS_XRU/M.JP.JPY.A?format=csv",
+    "sha256": "d3a7804f6c28300a86ed344ed689b5cecfdcbae2e36937bffb2a1aa7ce492fac"
+  },
+  "GBP.csv": {
+    "title": "BIS \u00b7 GBP",
+    "url": "https://stats.bis.org/api/v1/data/WS_XRU/M.GB.GBP.A?format=csv",
+    "sha256": "eee2f3fb93c93867251f117b13a12cc1fe49da9f53738c21cb03eb4dbe859ff8"
+  },
+  "EUR.csv": {
+    "title": "BIS \u00b7 EUR",
+    "url": "https://stats.bis.org/api/v1/data/WS_XRU/M.XM.EUR.A?format=csv",
+    "sha256": "0409a9cfb4814371113423f488970ddfffe0ce07afaec19405120b10353b1ce3"
+  },
+  "LKR.csv": {
+    "title": "BIS \u00b7 LKR",
+    "url": "https://stats.bis.org/api/v1/data/WS_XRU/M.LK.LKR.A?format=csv",
+    "sha256": "8f93e8608173c5cf215b1da755bb31cebc4b66c05641a11e40c6bedd3d340d8d"
+  },
+  "MYR.csv": {
+    "title": "BIS \u00b7 MYR",
+    "url": "https://stats.bis.org/api/v1/data/WS_XRU/M.MY.MYR.A?format=csv",
+    "sha256": "2a810e0123686a3b305a97cc47b5c68cf7576266e19a52c645813a5e31a6f9aa"
+  },
+  "SGD.csv": {
+    "title": "BIS \u00b7 SGD",
+    "url": "https://stats.bis.org/api/v1/data/WS_XRU/M.SG.SGD.A?format=csv",
+    "sha256": "1ad51395b9c79738b85fe218061bf893830ad7a2384109250110664693d4ff98"
+  },
+  "THB.csv": {
+    "title": "BIS \u00b7 THB",
+    "url": "https://stats.bis.org/api/v1/data/WS_XRU/M.TH.THB.A?format=csv",
+    "sha256": "af69d2cb5ea3abe2ae5a5f799cc3c40fad9c99c3af8f588ddcf2d260853ebc88"
+  },
+  "IDR.csv": {
+    "title": "BIS \u00b7 IDR",
+    "url": "https://stats.bis.org/api/v1/data/WS_XRU/M.ID.IDR.A?format=csv",
+    "sha256": "a4fbbc9bb5943e1c1599ccc5b07f56b1a45aef4a95bbf7b4affca166b853b801"
+  },
+  "gem": {
+    "title": "World Bank \u00b7 GEM",
+    "url": "https://api.worldbank.org/v2/sources/15/country/BGD/series/CPTOTNSXN/time/all/data?format=json&per_page=5000",
+    "sha256": "30e585422a7e52da6964e3609d666eeec0e727d1f04b24338e633a9da10e645a"
+  },
+  "CPTOTSAXNZGY": {
+    "title": "World Bank \u00b7 GEM",
+    "url": "https://api.worldbank.org/v2/sources/15/country/BGD/series/CPTOTSAXNZGY/time/all/data?format=json&per_page=5000",
+    "sha256": "9ca75219ff33e23a67177d55278b6aa452abcedde1ee379aad36eddbbe51145f"
+  },
+  "CPTOTSAXN": {
+    "title": "World Bank \u00b7 GEM",
+    "url": "https://api.worldbank.org/v2/sources/15/country/BGD/series/CPTOTSAXN/time/all/data?format=json&per_page=5000",
+    "sha256": "03f526593cbee5e03e522c650ea4aa4d824cab1af2ef75f7c563d795583d9c2a"
+  },
+  "TOTRESV": {
+    "title": "World Bank \u00b7 GEM",
+    "url": "https://api.worldbank.org/v2/sources/15/country/BGD/series/TOTRESV/time/all/data?format=json&per_page=5000",
+    "sha256": "33e8cbcc1eb45f6295422839144a045f71b9e4e0badcf5f091a90c1a5ad0ff8a"
+  },
+  "IMPCOV": {
+    "title": "World Bank \u00b7 GEM",
+    "url": "https://api.worldbank.org/v2/sources/15/country/BGD/series/IMPCOV/time/all/data?format=json&per_page=5000",
+    "sha256": "aa6c5e7890371a09328043e855726fc7e7d12419e1b61018bd503a9b3bd4c885"
+  },
+  "IPTOTNSKD": {
+    "title": "World Bank \u00b7 GEM",
+    "url": "https://api.worldbank.org/v2/sources/15/country/BGD/series/IPTOTNSKD/time/all/data?format=json&per_page=5000",
+    "sha256": "0420105dc1ad08a1da341f933a596c349245652cf54c6016887750faae7e815a"
+  },
+  "IPTOTSAKD": {
+    "title": "World Bank \u00b7 GEM",
+    "url": "https://api.worldbank.org/v2/sources/15/country/BGD/series/IPTOTSAKD/time/all/data?format=json&per_page=5000",
+    "sha256": "7bf3b6ee94f1218c8ba922eb9c3ee6b10bdfa025ce3bff8eb998a7cf184da2e2"
+  },
+  "DMGSRMRCHNSCD": {
+    "title": "World Bank \u00b7 GEM",
+    "url": "https://api.worldbank.org/v2/sources/15/country/BGD/series/DMGSRMRCHNSCD/time/all/data?format=json&per_page=5000",
+    "sha256": "308ba5c4084f9742ddc1aa5c70a36730444882a79adc6ef2b015cbfc5fc74e6d"
+  },
+  "DXGSRMRCHNSCD": {
+    "title": "World Bank \u00b7 GEM",
+    "url": "https://api.worldbank.org/v2/sources/15/country/BGD/series/DXGSRMRCHNSCD/time/all/data?format=json&per_page=5000",
+    "sha256": "c63f0292703afbd727cf8ffc9a65120d291cada83fb56cdb1726a749ddeff11c"
+  },
+  "DMGSRMRCHSACD": {
+    "title": "World Bank \u00b7 GEM",
+    "url": "https://api.worldbank.org/v2/sources/15/country/BGD/series/DMGSRMRCHSACD/time/all/data?format=json&per_page=5000",
+    "sha256": "bdb2bd9b15f7265b258f6a487ff6a3d40b204487cf8f8ec2ed71fa2b63151c71"
+  },
+  "DXGSRMRCHSACD": {
+    "title": "World Bank \u00b7 GEM",
+    "url": "https://api.worldbank.org/v2/sources/15/country/BGD/series/DXGSRMRCHSACD/time/all/data?format=json&per_page=5000",
+    "sha256": "00552cb4b5e332585301e47bfd9289d05a27ac15d43fbc13ed27173cf8a6a97e"
+  },
+  "DMGSRMRCHNSKD": {
+    "title": "World Bank \u00b7 GEM",
+    "url": "https://api.worldbank.org/v2/sources/15/country/BGD/series/DMGSRMRCHNSKD/time/all/data?format=json&per_page=5000",
+    "sha256": "a74c4e18248881feec3adb9e5344d37ddf9ebdcadd445d4b79d2b5ae689cb2fc"
+  },
+  "DMGSRMRCHNSXD": {
+    "title": "World Bank \u00b7 GEM",
+    "url": "https://api.worldbank.org/v2/sources/15/country/BGD/series/DMGSRMRCHNSXD/time/all/data?format=json&per_page=5000",
+    "sha256": "01c48415a3300321b8c574f05e5b55acf2dfa0053dd1c8aff7e73cd2d0fcfd64"
+  },
+  "2021_jun.pdf": {
+    "title": "BB \u00b7 Jun 2021",
+    "url": "https://www.bb.org.bd/pub/monthly/selectedecooind/mejecoindjun2021.pdf#page=8",
+    "sha256": "5eb3fc55584fefc45a08d4efedc981b9ec193a2fdcfb8cbc85575d5dc6f00e48"
+  },
+  "2022_mei.pdf": {
+    "title": "BB \u00b7 Jun 2022",
+    "url": "https://www.bb.org.bd/pub/monthly/selectedecooind/mejecoindjune2022.pdf#page=9",
+    "sha256": "20058942f6176626c94d84ce8ecb1ab58cf1a6fa2193969c0ed656fb98eed56c"
+  },
+  "2023_alt.pdf": {
+    "title": "BB \u00b7 Jun 2023",
+    "url": "https://www.bb.org.bd/pub/monthly/selectedecooind/06_mei_june_2023.pdf#page=9",
+    "sha256": "198fa91f8330eaee5596770e3394da73312a64f131b3ff1fb092da64ef95335a"
+  },
+  "2024_june.pdf": {
+    "title": "BB \u00b7 Jun 2024",
+    "url": "https://www.bb.org.bd/pub/monthly/selectedecooind/2024_june.pdf#page=9",
+    "sha256": "2e9e8e9567400bd1bef3d61255f3c098f92bd1f388f61ae9aa467279f4ac98bb"
+  },
+  "2025_june.pdf": {
+    "title": "BB \u00b7 Jun 2025",
+    "url": "https://www.bb.org.bd/pub/monthly/selectedecooind/2025_june.pdf#page=9",
+    "sha256": "639a829dd95aa2ad4e8abc7e4faf1e2d15d67708448dad7be6205c6ae3dbe508"
+  },
+  "2026_june.pdf": {
+    "title": "BB \u00b7 Jun 2026",
+    "url": "https://www.bb.org.bd/pub/monthly/selectedecooind/2026_june.pdf#page=10",
+    "sha256": "30f593863230aaa744d61652f8c8a11f198a06541bfcbf5b4fb7a81a82354b8f"
+  },
+  "2026_october.pdf": {
+    "title": "BB \u00b7 Oct 2026",
+    "url": "https://www.bb.org.bd/pub/monthly/selectedecooind/2026_october.pdf#page=9",
+    "sha256": "1a335a9ec5d8ce80c951754d61c140ece5a0a936182edb8e1e513093807d55ec"
+  },
+  "fred2": {
+    "title": "FRED \u00b7 Series CSV",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GS1,GS2,GS3,GS5,GS7,GS20,GS30,TB3MS,FEDFUNDS",
+    "sha256": "f866c918f5c4c5f53d7ec741b2ba9178701ba159f4a56415176d9aaae1a0d4fb"
+  },
+  "us.csv": {
+    "title": "FRED \u00b7 Series CSV",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL,UNRATE,INDPRO,GS10,BAA,AAA,M2SL",
+    "sha256": "6ee4f49db08464038df0969ee59a3077fc0e4c86e8b4634e1f51964c5ad6f42e"
+  },
+  "global.csv": {
+    "title": "FRED \u00b7 Series CSV",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500,NASDAQCOM,VIXCLS,DTWEXBGS,DJIA",
+    "sha256": "0ea7c3ee92672e66b3856eded4c174d15ce085a6056209ce34483f9f0d3384dd"
+  },
+  "dse.tab": {
+    "title": "Harvard Dataverse \u00b7 DSE",
+    "url": "https://dataverse.harvard.edu/api/access/datafile/11075524",
+    "sha256": "8f333396e7c40a387785052dab076469d37b464da54ce4bb967e7c93d2f012a8"
+  },
+  "prices.csv": {
+    "title": "DSE Data \u00b7 Daily prices",
+    "url": "https://raw.githubusercontent.com/nifty1303/dse-data/main/data/prices.csv",
+    "sha256": "2b98b0aa60f63d225e442b3461fda53619f0236e8e4b70908585880cc48f5f4f"
+  },
+  "fund.csv": {
+    "title": "DSE Data \u00b7 Sectors",
+    "url": "https://raw.githubusercontent.com/nifty1303/dse-data/main/data/fundamentals.csv",
+    "sha256": "c192ed3771938b8661efc5cff8ade99558c32d51d7fbe46f8bf80ec1ca51f128"
+  }
+}

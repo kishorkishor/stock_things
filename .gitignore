@@ -1,0 +1,7 @@
+raw/
+.netlify/
+.openai/
+delta/.openai/
+.env*
+__pycache__/
+*.tar.gz
