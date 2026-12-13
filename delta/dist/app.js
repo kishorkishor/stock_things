@@ -90,8 +90,15 @@ function render(){
  <section class="panel tablepanel"><div class="heading"><h2>Selected datasets <small>${list.length}</small></h2><a href="#library" class="textlink">Browse all ${keys.length} series</a></div><div class="overflow">${table(list)}</div></section>`
  detail()
 }
-function links(k){
- return DB[k].src.map(f=>`<a class="source" href="${FILES[f].url}" target="_blank" rel="noopener">${ico('link',14)}${FILES[f].title}</a>`).join(' ')
+function sourceRefs(k){return DB[k].pages.map(i=>SOURCE_PAGES[i])}
+function sourceLink(ref){
+ return `<a class="source" href="${ref.url}" target="_blank" rel="noopener noreferrer" title="${ref.guide}">${ico('link',14)}${ref.title}</a>`
+}
+function links(k){return sourceRefs(k).map(sourceLink).join(' ')}
+function verification(k){
+ return '<h3>Verify the data</h3>'+sourceRefs(k).map(ref=>
+  `<div class="verification">${sourceLink(ref)}<p>${ref.guide}</p>${ref.issues?'<p>'+ref.issues.join(' · ')+'</p>':''}</div>`
+ ).join('')
 }
 function detail(){
  let [a,b]=pair,{r,n,dates}=results[pair.join('|')],abs=Math.abs(r)
@@ -174,7 +181,7 @@ function spark(k){
  return `<svg width="108" height="32" viewBox="0 0 108 32"><path d="${vals.map((v,i)=>v==null?'':(vals[i-1]==null?'M':'L')+(i*4.5+2)+' '+(29-26*(v-min)/span)).join('')}" stroke="${a.at(-1)>=a[0]?'#008571':'#cd603e'}" stroke-width="1.8" fill="none"/></svg>`
 }
 function table(items){
- return `<table><thead><tr><th>Asset &amp; source</th><th>Category</th><th>Coverage</th><th>Months</th><th>Latest 24M</th><th>Last value</th><th>Data</th></tr></thead><tbody>${items.map(k=>{
+ return `<table><thead><tr><th>Asset &amp; source page</th><th>Category</th><th>Coverage</th><th>Months</th><th>Latest 24M</th><th>Last value</th><th>Data</th></tr></thead><tbody>${items.map(k=>{
  let v=DB[k],m=meta[k]
  return `<tr><td><div class="asset">${token(k)}${btn('info:'+k,v.name,'bare')}<span>${k===v.name?'':k}</span></div><div class="links">${links(k)}</div></td><td>${v.group}</td><td>${pretty(m.first)} – ${pretty(m.last)}</td><td>${m.count}</td><td>${spark(k)}</td><td class="numeric">${fmt(v.values[m.last])}<small>${v.unit}</small></td><td>${btn('csv:'+k,ico('download',15)+'CSV','small')}</td></tr>`
  }).join('')}</tbody></table>`
@@ -202,10 +209,10 @@ function methodology(){
  <p>Labels use absolute correlations below 0.10 for near zero, below 0.40 for weak, below 0.70 for moderate, and otherwise strong. These are descriptive labels. No significance or multiple-testing adjustment is implied.</p>
  <h3>Charts</h3><p>Performance compares original levels rebased to 100 on the first paired month. A yield index tracks relative yield levels and does not measure investment returns. Rolling correlation uses 12 consecutive paired months. Scatter shows the actual inputs to the matrix, including when Spearman ranks them.</p>
  <h3>Dhaka exchange</h3><p>Daily data from <a href="https://doi.org/10.7910/DVN/XIFYT1" target="_blank">Sunny, MD Abu Sayed, Harvard Dataverse</a> are combined by trading code with <a href="https://github.com/nifty1303/dse-data" target="_blank">DSE Data</a> from 30 September 2024. All 52,920 overlapping closes matched within 0.01. Dates on days 1–12 in the earlier archive show day/month ambiguity and are excluded. Duplicates are collapsed, conflicting closes excluded and the last positive retained quote per month used. Some quotes are stale. Check splits, price floors, dividends, suspensions and large jumps before publication. The series are unadjusted.</p>
- <p>Trading codes can change. The 360 stocks are sector-classified codes. Funds, debt and unclassified codes appear separately. A code is not proof of issuer identity, a merger or margin eligibility. The <a href="${FILES['fund.csv'].url}">sector file</a> is a snapshot. DSEX and DS30 use the last available monthly <b>open</b> field from <a href="https://github.com/o-rnob/Knightbase-DB" target="_blank">KnightBase</a> through July 2026 because its close fields were blank. Use these as proxies. DSES uses the older archive.</p>
+ <p>Trading codes can change. The 360 stocks are sector-classified codes. Funds, debt and unclassified codes appear separately. A code is not proof of issuer identity, a merger or margin eligibility. The <a href="${SECTOR_PAGE}" target="_blank" rel="noopener noreferrer">sector file</a> is a snapshot. DSEX and DS30 use the last available monthly <b>open</b> field from <a href="https://github.com/o-rnob/Knightbase-DB" target="_blank">KnightBase</a> through July 2026 because its close fields were blank. Use these as proxies. DSES uses the older archive.</p>
  <h3>Rates, currencies and global prices</h3><p>Bangladesh Bank reports supply monthly weighted average Treasury yields and policy rates. Later reports take precedence for repeated months, including the June 2026 five-year yield. Missing auctions stay blank. From January 2026, selected reissued 15- and 20-year bonds are classified by remaining maturity. DSE debt series are quoted prices.</p>
  <p>World Bank Pink Sheet prices are international USD benchmarks. Local jewellery and pump prices can differ. DSE stocks use taka. BIS FX is the monthly average per USD, including historical back-series where available. Bangladesh macro series come from the World Bank Global Economic Monitor. SA means seasonally adjusted. FRED daily market indices use the last available value each month. Monthly averages and closing quotes have different timing, and macro data may be revised.</p>
- <h3>Reproducibility</h3><p>The snapshot stops at November 2026 or the last available complete month for each series. Verify individual end dates in the library. CSV exports include the paired inputs and full precision coefficients. The catalog links to upstream datasets, which may change. The all-pairs ZIP reports Pearson correlations of monthly changes over each pair’s full history and over December 2021 through November 2026. Blanks indicate fewer than six paired changes or constant values. Check original licensing before redistributing data.</p></section>`
+ <h3>Reproducibility</h3><p>The snapshot stops at November 2026 or the last available complete month for each series. Verify individual end dates in the library. CSV exports include the paired inputs and full precision coefficients. The source links and catalog open publisher pages. Select an asset name for verification instructions. The CSV buttons download the monthly series used here. Upstream datasets may change. The all-pairs ZIP reports Pearson correlations of monthly changes over each pair’s full history and over December 2021 through November 2026. Blanks indicate fewer than six paired changes or constant values. Check original licensing before redistributing data.</p></section>`
 }
 
 function show(title,body,wide=false){
@@ -272,7 +279,7 @@ document.addEventListener('click',e=>{
  case 'page':libPage+=+a;fillLib();window.scrollTo(0,0);break
  case 'info':{
  let v=DB[a],m=meta[a]
- show(v.name,`<p>${a} · ${v.group} · ${v.unit}</p><p>${pretty(m.first)} – ${pretty(m.last)} · ${m.count} months</p><p>${v.note}</p><div class="links">${links(a)}</div><div class="dialogFoot">${btn('csv:'+a,ico('download')+'CSV')}${btn('use:'+a,list.includes(a)?'View matrix':list.length===12?'Replace last asset':'Add to matrix','primary')}</div>`)
+ show(v.name,`<p>${a} · ${v.group} · ${v.unit}</p><p>${pretty(m.first)} – ${pretty(m.last)} · ${m.count} months</p><p>${v.note}</p>${verification(a)}<div class="dialogFoot">${btn('csv:'+a,ico('download')+'CSV')}${btn('use:'+a,list.includes(a)?'View matrix':list.length===12?'Replace last asset':'Add to matrix','primary')}</div>`)
  break}
  case 'use':if(!list.includes(a)){if(list.length===12)list.pop();list.push(a)}pair=[a,list.find(k=>k!==a)];navigate();window.scrollTo(0,0);break
  case 'export':exportDialog();break

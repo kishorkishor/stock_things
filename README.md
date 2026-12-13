@@ -2,7 +2,7 @@
 
 This folder contains a frozen research snapshot assembled 13 December 2026 in Bangladesh. It covers 654 series and 180,747 non-missing monthly values. November 2026 is the last eligible month. Individual series have different end dates. There is no live connection.
 
-Open [Delta](delta/dist/index.html) in a browser. Select a matrix cell, edit the basket, or search the Data library. Click a dataset name for its notes. Source links are directly under the series and may initiate large downloads.
+Open [Delta](delta/dist/index.html) in a browser. Select a matrix cell, edit the basket, or search the Data library. Click a dataset name for its notes. Source links under each series open the publisher or repository page. Click an asset name for verification instructions, including report dates and page numbers where applicable. Use the CSV button on the right for the monthly observations.
 
 ## Files for the paper
 

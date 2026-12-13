@@ -1,6 +1,7 @@
 """Rebuild the Delta research snapshot from the files in raw/ with Python, pandas, openpyxl and pypdf."""
 import pandas as pd, json, re, sqlite3, pypdf, hashlib, calendar, math
 from pathlib import Path
+from source_pages import source_pages, page_for
 root=Path(__file__).resolve().parent
 raw=root/'raw'
 out=root/'delta'/'dist'
@@ -98,8 +99,20 @@ for k,t in a.groupby('code'):
 a[a.code.isin(data)].to_csv(root/'dse_monthly_audit.csv',index=False)
 df=pd.DataFrame({k:v['values'] for k,v in data.items()}).sort_index()
 df.to_csv(out/'monthly.csv',index_label='month')
-pd.DataFrame([dict(code=k,**{p:v[p] for p in ['name','group','unit','note']},change='percentage points' if v['rate'] else '%',first=min(v['values']),last=max(v['values']),months=len(v['values']),sources=' | '.join(files[f]['url'] for f in v['src'])) for k,v in data.items()]).to_csv(out/'catalog.csv',index=False)
-(out/'data.js').write_text('const DB='+json.dumps(data,separators=(',',':'))+';\nconst FILES='+json.dumps(files)+';',encoding='utf8')
+pages = source_pages(files, data)
+lookup = {}
+for code, series in data.items():
+    series['pages'] = []
+    for ref in pages[code]:
+        key = (ref['url'], tuple(ref.get('issues', [])), ref['guide'])
+        series['pages'].append(lookup.setdefault(key, len(lookup)))
+refs = [None] * len(lookup)
+for code, series in data.items():
+    for idx, ref in zip(series['pages'], pages[code]):
+        refs[idx] = ref
+sector_page = page_for('fund.csv', files['fund.csv'], '')[0]
+pd.DataFrame([dict(code=k,**{p:v[p] for p in ['name','group','unit','note']},change='percentage points' if v['rate'] else '%',first=min(v['values']),last=max(v['values']),months=len(v['values']),sources=' | '.join(ref['url'] for ref in pages[k])) for k,v in data.items()]).to_csv(out/'catalog.csv',index=False)
+(out/'data.js').write_text('const DB='+json.dumps(data,separators=(',',':'))+';\nconst SOURCE_PAGES='+json.dumps(refs)+';\nconst SECTOR_PAGE='+json.dumps(sector_page)+';',encoding='utf8')
 (root/'sources.json').write_text(json.dumps(files,indent=2))
 print(len(data),df.count().sum(),df.index.min(),df.index.max(),pd.Series([v['group'] for v in data.values()]).value_counts())
 print(df[['DSEX','BRACBANK','GP','GOLD','SILVER','BRENT','USDBDT','BD10Y']].tail(6))
