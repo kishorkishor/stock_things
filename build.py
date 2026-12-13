@@ -101,15 +101,15 @@ df=pd.DataFrame({k:v['values'] for k,v in data.items()}).sort_index()
 df.to_csv(out/'monthly.csv',index_label='month')
 pages = source_pages(files, data)
 lookup = {}
+refs = []
 for code, series in data.items():
     series['pages'] = []
     for ref in pages[code]:
         key = (ref['url'], tuple(ref.get('issues', [])), ref['guide'])
-        series['pages'].append(lookup.setdefault(key, len(lookup)))
-refs = [None] * len(lookup)
-for code, series in data.items():
-    for idx, ref in zip(series['pages'], pages[code]):
-        refs[idx] = ref
+        if key not in lookup:
+            lookup[key] = len(refs)
+            refs.append(ref)
+        series['pages'].append(lookup[key])
 sector_page = page_for('fund.csv', files['fund.csv'], '')[0]
 pd.DataFrame([dict(code=k,**{p:v[p] for p in ['name','group','unit','note']},change='percentage points' if v['rate'] else '%',first=min(v['values']),last=max(v['values']),months=len(v['values']),sources=' | '.join(ref['url'] for ref in pages[k])) for k,v in data.items()]).to_csv(out/'catalog.csv',index=False)
 (out/'data.js').write_text('const DB='+json.dumps(data,separators=(',',':'))+';\nconst SOURCE_PAGES='+json.dumps(refs)+';\nconst SECTOR_PAGE='+json.dumps(sector_page)+';',encoding='utf8')

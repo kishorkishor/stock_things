@@ -27,14 +27,14 @@ def page_for(filename, file, code):
                 f'BIS series {key} gives the monthly average in domestic currency per US dollar.')
     if '/country/BGD/series/' in path:
         key = path.split('/series/')[1].split('/')[0]
-        return ('https://databank.worldbank.org/source/global-economic-monitor/Series/' + key + '/Country/BGD',
+        return ('https://databank.worldbank.org/source/global-economic-monitor',
                 file['title'], f'Select Bangladesh and series {key} in DataBank. Choose monthly periods under Time.')
     if filename in ('fred2', 'us.csv', 'global.csv'):
         return ('https://fred.stlouisfed.org/series/' + code, 'FRED · ' + code,
                 'Check the series ID, units and frequency on FRED. Use Download for the original observations.')
     if filename.endswith('.pdf'):
         return (BB_ARCHIVE, 'Bangladesh Bank · Archive',
-                'Open Major Economic Indicators and find Financial Sector Prices. Report dates and PDF pages are listed below.')
+                'Open Major Economic Indicators and find Financial Sector Prices. Check the dates and PDF pages in the asset details.')
     raise ValueError(f'No verification page defined for {filename}')
 
 
